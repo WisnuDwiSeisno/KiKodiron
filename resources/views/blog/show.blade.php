@@ -1,56 +1,7 @@
 @extends('layouts.public')
-
-@section('title', $blog->title . ' - ' . (\App\Models\ShopSetting::value('name') ?? 'KiKodiron'))
-
-@push('meta')
-    <meta name="description" content="{{ $blog->excerpt }}">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $blog->title }}">
-    <meta property="og:description" content="{{ $blog->excerpt }}">
-    @if ($blog->thumbnail_url)
-        <meta property="og:image" content="{{ url($blog->thumbnail_url) }}">
-    @endif
-@endpush
-
-@section('content')
-    @isset($preview)
-        <div class="bg-amber-100 px-6 py-2 text-center text-sm text-amber-900">
-            Mode pratinjau: artikel ini belum tentu tampil untuk pengunjung.
-        </div>
-    @endisset
-
-    <article class="mx-auto max-w-3xl px-6 py-12">
-        <a href="{{ route('blog.index') }}" class="text-sm text-stone-500 hover:text-amber-800">← Semua artikel</a>
-
-        <h1 class="mt-4 text-4xl font-semibold leading-tight tracking-tight">{{ $blog->title }}</h1>
-
-        <p class="mt-3 text-sm text-stone-500">
-            {{ ($blog->published_at ?? $blog->created_at)->translatedFormat('d F Y') }}
-            · {{ $blog->reading_time }} menit baca
-        </p>
-
-        @if ($blog->thumbnail_url)
-            <img src="{{ $blog->thumbnail_url }}" alt="{{ $blog->title }}"
-                class="mt-8 aspect-video w-full rounded-3xl object-cover shadow-md">
-        @endif
-
-        {{-- Isi sudah disanitasi saat disimpan, jadi aman ditampilkan sebagai HTML --}}
-        <div
-            class="prose prose-stone mt-10 max-w-none prose-h1:text-2xl prose-h1:font-semibold prose-a:text-amber-800 prose-blockquote:border-amber-700">
-            {!! $blog->content !!}
-        </div>
-    </article>
-
-    @if ($related->count())
-        <section class="border-t border-stone-200 bg-white/60">
-            <div class="mx-auto max-w-5xl px-6 py-12">
-                <h2 class="text-xl font-semibold">Artikel lainnya</h2>
-                <div class="mt-6 grid gap-6 sm:grid-cols-3">
-                    @foreach ($related as $item)
-                        @include('blog._card', ['blog' => $item])
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-@endsection
+@section('title',$blog->title.' — '.(\App\Models\ShopSetting::value('name')??'KiKodiron'))
+@push('meta')<meta name="description" content="{{ $blog->excerpt }}"><meta property="og:type" content="article"><meta property="og:title" content="{{ $blog->title }}"><meta property="og:description" content="{{ $blog->excerpt }}">@if($blog->thumbnail_url)<meta property="og:image" content="{{ url($blog->thumbnail_url) }}">@endif @endpush
+@section('content')@isset($preview)<div class="bg-[#e9dfce] px-4 py-3 text-center text-xs font-semibold text-[#684a32]">Mode pratinjau · Artikel ini belum tentu tampil untuk pengunjung.</div>@endisset
+<article class="mx-auto max-w-3xl px-6 py-14 md:py-20"><a href="{{ route('blog.index') }}" class="text-xs font-semibold text-[#80684e]">← Semua cerita</a><p class="eyebrow mt-10">The coffee journal</p><h1 class="mt-4 font-editorial text-4xl leading-tight text-[#40291f] sm:text-5xl">{{ $blog->title }}</h1><p class="mt-5 text-[10px] font-bold uppercase tracking-wider text-[#9a8875]">{{ ($blog->published_at??$blog->created_at)->translatedFormat('d F Y') }} · {{ $blog->reading_time }} menit baca</p>@if($blog->thumbnail_url)<img src="{{ $blog->thumbnail_url }}" alt="{{ $blog->title }}" class="mt-9 aspect-video w-full object-cover">@endif
+{{-- Konten artikel telah disanitasi saat disimpan. --}}<div class="prose prose-stone prose-coffee mt-10 max-w-none">{!! $blog->content !!}</div></article>
+@if($related->count())<section class="bg-[#eee7db] py-16"><div class="site-wrap"><p class="eyebrow">Keep exploring</p><h2 class="mt-2 font-editorial text-3xl text-[#40291f]">Cerita lainnya.</h2><div class="mt-7 grid gap-5 sm:grid-cols-3">@foreach($related as $item)@include('blog._card',['blog'=>$item])@endforeach</div></div></section>@endif @endsection

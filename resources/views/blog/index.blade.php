@@ -1,44 +1,4 @@
 @extends('layouts.public')
-
-@section('title', 'Blog - ' . (\App\Models\ShopSetting::value('name') ?? 'KiKodiron'))
-
-@section('content')
-    <section class="mx-auto max-w-5xl px-6 pb-8 pt-14 text-center">
-        <p class="text-sm font-medium uppercase tracking-widest text-amber-800">Blog</p>
-        <h1 class="mt-2 text-4xl font-semibold tracking-tight">Cerita dari balik secangkir kopi</h1>
-        <p class="mx-auto mt-3 max-w-xl text-stone-500">
-            Tips menyeduh, mengenal biji kopi, dan cerita seputar kedai kami.
-        </p>
-    </section>
-
-    <div class="mx-auto max-w-5xl px-6 pb-20">
-
-        @if ($featured && $blogs->currentPage() === 1)
-            <a href="{{ route('blog.show', $featured->slug) }}"
-                class="group mb-10 grid overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200 transition hover:shadow-lg md:grid-cols-2">
-                @include('blog._cover', ['blog' => $featured, 'class' => 'h-64 w-full md:h-full'])
-
-                <div class="flex flex-col justify-center p-8">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Artikel terbaru</span>
-                    <h2 class="mt-2 text-2xl font-semibold leading-snug group-hover:text-amber-900">{{ $featured->title }}</h2>
-                    <p class="mt-3 text-stone-600">{{ $featured->excerpt }}</p>
-                    <p class="mt-5 text-sm text-stone-400">
-                        {{ $featured->published_at->translatedFormat('d F Y') }} · {{ $featured->reading_time }} menit baca
-                    </p>
-                </div>
-            </a>
-        @endif
-
-        @if ($blogs->count())
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($blogs as $blog)
-                    @include('blog._card', ['blog' => $blog])
-                @endforeach
-            </div>
-
-            <div class="mt-10">{{ $blogs->links() }}</div>
-        @elseif (!$featured)
-            <p class="py-16 text-center text-stone-500">Belum ada artikel. Nantikan tulisan kami segera ☕</p>
-        @endif
-    </div>
-@endsection
+@section('title','Cerita — '.(\App\Models\ShopSetting::value('name')??'KiKodiron'))
+@section('content')<section class="bg-[#e9dfce] py-16 text-center md:py-24"><div class="site-wrap"><p class="eyebrow">The coffee journal</p><h1 class="mt-4 font-editorial text-5xl text-[#40291f] sm:text-6xl">Cerita dari kedai.</h1><p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#756656]">Catatan kecil tentang kopi, proses di baliknya, dan hal-hal sederhana yang layak dinikmati.</p></div></section><div class="site-wrap py-14 md:py-20">@if($featured && $blogs->currentPage()===1)<a href="{{ route('blog.show',$featured->slug) }}" class="group mb-12 grid overflow-hidden bg-white md:grid-cols-2">@include('blog._cover',['blog'=>$featured,'class'=>'aspect-[5/3] h-full w-full md:aspect-auto'])<div class="flex flex-col justify-center p-7 md:p-12"><p class="eyebrow">Featured story</p><h2 class="mt-4 font-editorial text-3xl leading-tight text-[#40291f] group-hover:text-[#806044] md:text-4xl">{{ $featured->title }}</h2><p class="mt-4 text-sm leading-7 text-[#766b60]">{{ $featured->excerpt }}</p><p class="mt-7 text-[10px] font-bold uppercase tracking-wider text-[#9a8875]">{{ $featured->published_at->translatedFormat('d F Y') }} · {{ $featured->reading_time }} menit baca</p><span class="mt-7 text-xs font-bold text-[#76563b]">Baca artikel ↗</span></div></a>@endif
+@if($blogs->count())<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($blogs as $blog)@include('blog._card',['blog'=>$blog])@endforeach</div><div class="mt-10">{{ $blogs->links() }}</div>@elseif(!$featured)<p class="py-16 text-center text-sm text-[#85796c]">Belum ada artikel. Nantikan cerita berikutnya.</p>@endif</div>@endsection

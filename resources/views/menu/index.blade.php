@@ -1,47 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Brewly Coffee - Menu</title>
-</head>
-
-<body>
-
-    <h1>Brewly Coffee</h1>
-
-    <h2>Our Menu</h2>
-
-    @foreach ($categories as $category)
-
-        <h3>{{ $category->name }}</h3>
-
-        @forelse ($category->products as $product)
-
-            <div>
-                <h4>{{ $product->name }}</h4>
-
-                <p>
-                    {{ $product->description }}
-                </p>
-
-                <p>
-                    Rp {{ number_format($product->price, 0, ',', '.') }}
-                </p>
-            </div>
-
-            <hr>
-
-        @empty
-
-            <p>Belum ada menu di kategori ini.</p>
-
-        @endforelse
-
-    @endforeach
-
-</body>
-
-</html>
+@extends('layouts.public')
+@section('title','Menu — '.(\App\Models\ShopSetting::value('name')??'KiKodiron'))
+@section('content')
+<section class="bg-[#e9dfce] py-16 text-center md:py-24"><div class="site-wrap"><p class="eyebrow">Thoughtfully brewed</p><h1 class="mt-4 font-editorial text-5xl text-[#40291f] sm:text-6xl">Menu kami.</h1><p class="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#756656]">Pilihan rasa untuk menemani harimu, dari kopi yang familiar sampai teman santai yang baru.</p></div></section>
+@if($categories->isNotEmpty())<nav class="sticky top-[76px] z-20 border-b border-[#e5dccf] bg-[#f8f5ee]/95 backdrop-blur"><div class="site-wrap flex gap-2 overflow-x-auto py-4">@foreach($categories as $category)<a href="#{{ $category->slug }}" class="shrink-0 border border-[#d9cdbd] px-4 py-2 text-xs font-semibold text-[#654b37] transition hover:bg-[#40291f] hover:text-white">{{ $category->name }}</a>@endforeach</div></nav><div class="site-wrap space-y-16 py-14 md:py-20">@foreach($categories as $category)<section id="{{ $category->slug }}" class="scroll-mt-36"><div class="mb-7 flex items-end justify-between"><div><p class="eyebrow">Explore the collection</p><h2 class="mt-2 font-editorial text-3xl text-[#40291f]">{{ $category->name }}</h2></div><a href="{{ route('menu.category',$category->slug) }}" class="editorial-link text-xs font-bold text-[#654832]">Lihat semua ↗</a></div><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">@foreach($category->products as $product)@include('menu._card',['product'=>$product,'category'=>$category])@endforeach</div></section>@endforeach</div>@else<div class="site-wrap py-24 text-center text-sm text-[#85796c]">Menu segera hadir. Sampai jumpa di kedai.</div>@endif
+@endsection

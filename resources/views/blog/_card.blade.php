@@ -1,12 +1,1 @@
-<a href="{{ route('blog.show', $blog->slug) }}"
-    class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200 transition hover:-translate-y-1 hover:shadow-lg">
-    @include('blog._cover', ['blog' => $blog, 'class' => 'h-44 w-full'])
-
-    <div class="flex flex-1 flex-col p-5">
-        <p class="text-xs text-stone-400">
-            {{ $blog->published_at->translatedFormat('d F Y') }} · {{ $blog->reading_time }} menit baca
-        </p>
-        <h3 class="mt-2 font-semibold leading-snug group-hover:text-amber-900">{{ $blog->title }}</h3>
-        <p class="mt-2 line-clamp-3 text-sm text-stone-600">{{ $blog->excerpt }}</p>
-    </div>
-</a>
+<a href="{{ route('blog.show',$blog->slug) }}" class="group flex flex-col bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-[#39271e0d]">@include('blog._cover',['blog'=>$blog,'class'=>'aspect-[5/3] w-full'])<div class="flex flex-1 flex-col p-5"><p class="text-[10px] font-bold uppercase tracking-wider text-[#9a8875]">{{ $blog->published_at->translatedFormat('d F Y') }} <span class="mx-1">·</span> {{ $blog->reading_time }} menit baca</p><h3 class="mt-3 font-editorial text-xl leading-snug text-[#40291f] group-hover:text-[#806044]">{{ $blog->title }}</h3><p class="mt-3 line-clamp-3 flex-1 text-xs leading-6 text-[#81766b]">{{ $blog->excerpt }}</p><span class="mt-5 text-xs font-bold text-[#76563b]">Baca cerita ↗</span></div></a>

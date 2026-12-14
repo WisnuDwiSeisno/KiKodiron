@@ -1,0 +1,1 @@
+@if($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy" class="{{ $class }} object-cover">@else<div class="{{ $class }} flex items-center justify-center bg-[#e8dfd2] text-[#7b6651]"><span class="font-editorial text-4xl">K.</span></div>@endif

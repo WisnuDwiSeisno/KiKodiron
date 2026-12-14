@@ -9,7 +9,11 @@ class MenuController extends Controller
 {
     public function index()
     {
-        $categories = Category::with('products')->get();
+        // Menu favorit tampil lebih dulu di tiap kategori
+        $categories = Category::with(['products' => fn($q) => $q->orderByDesc('is_featured')->orderBy('name')])
+            ->orderBy('id')
+            ->get()
+            ->filter(fn($category) => $category->products->isNotEmpty());
 
         return view('menu.index', compact('categories'));
     }
@@ -17,21 +21,27 @@ class MenuController extends Controller
     public function category($slug)
     {
         $category = Category::where('slug', $slug)
-            ->with('products')
+            ->with(['products' => fn($q) => $q->orderByDesc('is_featured')->orderBy('name')])
             ->firstOrFail();
 
-        return view('menu.category', compact('category'));
+        $categories = Category::orderBy('id')->get();
+
+        return view('menu.category', compact('category', 'categories'));
     }
 
     public function show($category, $product)
     {
         $product = Product::where('slug', $product)
-            ->whereHas('category', function ($query) use ($category) {
-                $query->where('slug', $category);
-            })
+            ->whereHas('category', fn($q) => $q->where('slug', $category))
             ->with('category')
             ->firstOrFail();
 
-        return view('menu.show', compact('product'));
+        $related = Product::where('category_id', $product->category_id)
+            ->where('id', '!=', $product->id)
+            ->orderByDesc('is_featured')
+            ->take(3)
+            ->get();
+
+        return view('menu.show', compact('product', 'related'));
     }
 }
